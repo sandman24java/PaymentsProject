@@ -1,20 +1,15 @@
 package com.example.repository;
 
 import com.example.entity.PaymentEntity;
-
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import java.util.List;
-import java.util.Optional;
 
-public interface PaymentRepo {
+public interface PaymentRepo extends JpaRepository<PaymentEntity,Long>{
 
-    int initializePayment(Integer userId, Integer amount);
 
-    void finalizePayment(Integer paymentId);
-
-    List<PaymentEntity> getPayments();
-
-    List<PaymentEntity> getPaymentsByUserId(Integer userId);
-
-    Optional<PaymentEntity> getPaymentByPaymentId(Integer paymentId);
+    @Query(value = "SELECT * FROM payments WHERE user_id = :userId", nativeQuery = true)
+    List<PaymentEntity> findPaymentsByUserId(@Param("userId") Long userId);
 
 }

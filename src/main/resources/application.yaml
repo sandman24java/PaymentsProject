@@ -3,6 +3,11 @@ server:
     context-path: /payment
 
 spring:
+  jpa:
+    hibernate:
+      ddl-auto:
+        none
+    show-sql: true
   profiles:
     active:
       local

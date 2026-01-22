@@ -1,10 +1,13 @@
 package com.example.dto;
 
-public record PaymentDTO(Integer paymentId,Integer userId,Integer amount,String status,String createdAt) {
-    public PaymentDTO(Integer paymentId,Integer amount,String status,String createdAt){
-        this(paymentId,0,amount,status,createdAt);
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record PaymentDTO(Long paymentId, Long userId, BigDecimal amount, String status, LocalDateTime createdAt) {
+    public PaymentDTO(Long paymentId, BigDecimal amount, String status, LocalDateTime createdAt){
+        this(paymentId,0L,amount,status,createdAt);
     }
-    public PaymentDTO(Integer userId,Integer amount) {
-        this(0, userId, amount, "UNKNOWN", "unknown");
+    public PaymentDTO(Long userId,BigDecimal amount) {
+        this(0L, userId, amount, "UNKNOWN", null);
     }
 }

@@ -1,25 +1,36 @@
 package com.example.entity;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "payments",schema="public")
+@NoArgsConstructor
 @EqualsAndHashCode
 @Setter
 @Getter
+@AllArgsConstructor
 public class PaymentEntity {
-    Integer paymentId;
-    Integer userId;
-    Integer amount;
-    String status;
-    String createdAt;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    Long paymentId;
 
-    public PaymentEntity(Integer paymentId,Integer userId,Integer amount,String status, String createdAt){
-        this.paymentId = paymentId;
-        this.userId = userId;
-        this.amount = amount;
-        this.status = status;
-        this.createdAt = createdAt;
-    }
+    @Column
+    BigDecimal amount;
+
+    @Column
+    String status;
+
+    @Column(name="created_at")
+    LocalDateTime createdAt;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
+
+
 
 }

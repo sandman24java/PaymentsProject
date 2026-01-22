@@ -1,20 +1,23 @@
 package com.example.service;
 
 import com.example.dto.PaymentDTO;
-import com.example.entity.PaymentEntity;
-
+import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 public interface PaymentService {
 
     void makePayment(PaymentDTO paymentDTO);
 
+    Long initialisePayment(Long userId, BigDecimal amount);
+
+    void updateBalance(Long userId,BigDecimal amount);
+
+    void finalisePayment(Long paymentId);
+
     List<PaymentDTO> getPayments();
 
-    List<PaymentDTO> getPaymentsByUserId(Integer userId);
+    List<PaymentDTO> getPaymentsByUserId(Long userId);
 
-    PaymentDTO getPaymentByPaymentId(Integer paymentId);
-
+    PaymentDTO getPaymentByPaymentId(Long paymentId);
 
 }

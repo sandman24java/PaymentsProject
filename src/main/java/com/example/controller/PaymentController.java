@@ -33,13 +33,13 @@ public class PaymentController {
 
     @GetMapping("/user/{userId}")
     @ResponseStatus(HttpStatus.OK)
-    public List<PaymentDTO> getPaymentsByUserId(@PathVariable(name="userId") Integer id){
+    public List<PaymentDTO> getPaymentsByUserId(@PathVariable(name="userId") Long id){
         return paymentService.getPaymentsByUserId(id);
     }
 
     @GetMapping("/payments/{paymentsId}")
     @ResponseStatus(HttpStatus.OK)
-    public PaymentDTO getPaymentByPaymentId(@PathVariable(name="paymentsId") Integer id){
+    public PaymentDTO getPaymentByPaymentId(@PathVariable(name="paymentsId") Long id){
         return paymentService.getPaymentByPaymentId(id);
     }
 }
